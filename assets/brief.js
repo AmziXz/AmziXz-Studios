@@ -23,6 +23,11 @@
   var error = document.getElementById("brief-error");
   var d = form.dataset;
 
+  /* What was picked in the sketch on the first screen (sketch.js), once the
+     visitor has touched it, and until they leave it out. */
+  var sketch = null;
+  var leftOut = false;
+
   function checked(name) {
     var el = form.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : "";
@@ -31,6 +36,11 @@
   function compose() {
     var lines = [d.greeting, ""];
     lines.push(d.lKind + ": " + checked("kind"));
+    if (sketch) {
+      lines.push(d.lFor + ": " + sketch.kind);
+      if (sketch.brand) lines.push(d.lBrand + ": " + sketch.brand);
+      lines.push(d.lFeel + ": " + sketch.feel);
+    }
     lines.push(d.lWhen + ": " + checked("when"));
     var name = form.querySelector('input[name="name"]').value.trim();
     if (name) lines.push(d.lName + ": " + name);
@@ -57,15 +67,30 @@
      up empty. */
   var preview = document.querySelector(".preview");
   var previewText = preview && preview.querySelector(".preview-text");
+  var renderPreview = function () {};
   if (previewText) {
-    var renderPreview = function () {
-      previewText.textContent = compose();
+    renderPreview = function () {
+      previewText.textContent = compose().replace(/\n{3,}/g, "\n\n");
     };
     form.addEventListener("input", renderPreview);
     form.addEventListener("change", renderPreview);
     renderPreview();
     preview.hidden = false;
   }
+
+  var from = document.getElementById("from-sketch");
+  document.addEventListener("studio:sketch", function (event) {
+    sketch = event.detail.used && !leftOut ? event.detail : null;
+    from.hidden = !sketch;
+    renderPreview();
+  });
+  document.getElementById("sketch-remove").addEventListener("click", function () {
+    leftOut = true;
+    sketch = null;
+    from.hidden = true;
+    renderPreview();
+    text.focus();
+  });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();

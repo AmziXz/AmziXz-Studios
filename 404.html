@@ -10,7 +10,7 @@ permalink: /404.html
 {%- assign langs = site.data.languages -%}
 {%- assign t = site.data.lang[langs.first.code] -%}
 <!DOCTYPE html>
-<html lang="{{ langs.first.code }}">
+<html lang="{{ langs.first.code }}" data-for="garage" data-feel="calm">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,7 +26,7 @@ permalink: /404.html
   <body>
     <a class="skip" href="#main">{{ t.ui.skip | escape }}</a>
 
-    <header class="header" data-theme="light">
+    <header class="header" data-theme="light" data-over="ask">
       <div class="wrap header-inner">
         <a class="brand" href="{{ langs.first.path }}">
           <img src="/assets/mark.webp?v={{ site.asset_version }}" alt="" width="556" height="488" />
@@ -40,33 +40,20 @@ permalink: /404.html
 
     <main id="main" class="notfound" data-theme="light">
       <div class="wrap">
-        <p class="note">{{ t.not_found.label | escape }}</p>
-        <h1>{{ t.not_found.heading | escape }} <span class="gilt">{{ t.not_found.heading_accent | escape }}</span></h1>
+        <h1>{{ t.not_found.heading | escape }} {{ t.not_found.heading_accent | escape }}</h1>
         <p class="lede">{{ t.not_found.text | escape }}</p>
-        <div class="hero-actions">
+        <div class="notfound-actions">
           <a class="btn btn--primary" href="{{ langs.first.path }}">{{ t.not_found.back | escape }}</a>
-          <a class="arrow-link" href="{{ t.footer.main_site_url | escape }}">{{ t.not_found.main_site | escape }}</a>
+          <a class="btn" href="{{ t.footer.main_site_url | escape }}">{{ t.not_found.main_site | escape }}</a>
         </div>
 {%- for l in langs offset: 1 %}
 {%- assign o = site.data.lang[l.code] %}
-        <p class="closing-mail" lang="{{ l.code }}">
+        <p class="notfound-other" lang="{{ l.code }}">
           {{ o.not_found.other_line | escape }} <a href="{{ l.path }}">{{ o.not_found.other_link | escape }}</a>
         </p>
 {%- endfor %}
       </div>
     </main>
 
-    <footer class="footer footer--slim" data-theme="light">
-      <div class="wrap">
-        <div class="footer-bottom">
-          <p>&copy; <span id="year">2026</span> AmziXz</p>
-          <p>{{ t.footer.place | escape }}</p>
-        </div>
-      </div>
-    </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
   </body>
 </html>

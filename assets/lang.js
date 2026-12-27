@@ -1,18 +1,17 @@
-/* Remembers the visitor's language across pages.
+/* Which language somebody gets.
  *
- * Two mechanisms, deliberately layered:
- *
- * 1. Structural. Every link on an LV page points at another LV page, so once
- *    you are in Latvian you stay in Latvian. This works with JavaScript off
- *    and is what search engines follow.
- *
- * 2. This script. If you picked a language on one page and later land on the
- *    other language — an old bookmark, a shared link, a search result — it
- *    sends you to the version you chose.
+ * 1. The one they picked on an earlier visit, from the language menu. Landing
+ *    on the other language (an old bookmark, a shared link) sends them to it.
+ * 2. Else, on the first address of the site only: the first language of their
+ *    phone or computer that the site speaks. A link to a language's own
+ *    address, from a friend or a search result, is left alone.
+ * 3. Else the page they opened.
  *
  * It never builds a URL by hand. It reads the counterpart from the page's own
  * <link rel="alternate" hreflang="..."> tag, so a page without a translation
  * simply stays put instead of redirecting somewhere that does not exist.
+ * Search engines have no stored choice and mostly ask in English, and each
+ * language keeps its own address, so both versions stay findable.
  */
 (function () {
   "use strict";
@@ -45,13 +44,27 @@
     if (link) store(link.getAttribute("data-lang"));
   });
 
+  function page(code) {
+    return document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
+  }
+
+  function device() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < list.length; i++) {
+      var code = String(list[i]).slice(0, 2).toLowerCase();
+      if (page(code)) return code;
+    }
+    return "";
+  }
+
   var saved = read();
+  if (!saved && location.pathname === "/") saved = device();
   if (!saved || saved === current) return;
 
-  var alt = document.querySelector('link[rel="alternate"][hreflang="' + saved + '"]');
+  var alt = page(saved);
   if (!alt) return;
 
   /* replace() rather than assign(): the back button should return to wherever
      they came from, not bounce through the page we just redirected away from. */
-  if (alt.href && alt.href !== location.href) location.replace(alt.href);
+  if (alt.href && alt.href !== location.href) location.replace(new URL(alt.href).pathname + location.search + location.hash);
 })();

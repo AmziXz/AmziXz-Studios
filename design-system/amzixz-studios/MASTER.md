@@ -11,130 +11,122 @@ this site. What was kept and what was overridden are both recorded below, so the
 next person can tell a decision from a default. Do not regenerate over it with
 `--force`.
 
-## Version 3: "made to measure", as a developer's tool (2026-10-10)
+## Version 4: "You ask, we deliver", taken literally (2026-12-27)
 
-The brief from the owner: redesign the site to look "more professional and
-developer like", with four references. Their favourites were two of them:
+The brief from the owner: make the site "look much better and more advanced",
+using every skill available.
 
-- **Noomo** (noomoagency.com): a light periwinkle page, one huge, light,
-  expanded headline across the whole width, glass objects floating among the
-  letters, a short paragraph in a corner, "Scroll" at the bottom.
-- **Citrix / Red Bull Racing** (thenewmobileworkforce): the subject (the car)
-  moves with the mouse, and each scroll arrives at the next full-screen page.
+### The idea
 
-The other two were GitHub's Mona Sans page (the typeface used here) and
-Pangram Pangram.
+The studio's promise is its headline, so the first screen keeps it in front of
+the visitor. They say what the website is for, how it should feel and what it
+is called, and the page draws that site at once, in a browser window and on a
+phone. **That is the one bold place.** Everything after it is quiet.
 
-A first pass kept version 2's black and gold and its layout and only changed
-type and motion. The owner's verdict was "same design 1:1", and they were
-right. Version 3 changes the whole look.
+1. **Ask** (`.ask`): the headline, three questions, and the sketch.
+2. **Standard** (dark): one sentence, four promises, and the gold monogram as a
+   real 3D object that turns.
+3. **Services** (light): three objects, one per kind of project. This merges
+   the old Services and Engagements, which said the same thing twice.
+4. **Process** (dark): three papers on a desk, the enquiry, the quote and the
+   handover, dealt one at a time and carrying the name the visitor typed.
+5. **Work** (light): amzixz.me in a window and on a phone, light or dark.
+6. **Questions**, then **Enquiries** (dark): the form already knows the sketch,
+   and says so, with a way to leave it out.
 
-### What it is
-
-- **Chapters.** Every section is a full-screen page, alternating light and
-  dark: hero (light), standard (dark), services (light), work (dark), process
-  (light), engagements (dark), FAQ (light), enquiries (dark), footer (light).
-  On a wide screen the next page slides up over the last, which sinks back,
-  shrinks and dims (`assets/stage.js`). This is the Citrix "next page" feel
-  without taking over the scroll wheel (see Overrides).
-- **The hero** is the one bold place. A light room (periwinkle with three soft
-  pools of light that drift with the pointer), one headline in expanded
-  capitals fitted to the full width, each line justified edge to edge ("You
-  ask, / we deliver.", the owner's wording of 2026-10-10), and the gold AX
-  monogram in the open space between the words (measured by `stage.js`, so
-  it follows any wording or language) as a solid object: twelve stacked copies
-  of a transparent cut-out, so it has thickness when it turns. It turns and
-  drifts towards the mouse with some weight (eased, not snapped), and a
-  highlight slides across its face. On touch screens it turns slowly by
-  itself.
-- **Developer details, all literal:** rulers on the hero's top and left edges
-  with a gold tick at the pointer and an x/y readout in pixels ("made to
-  measure"); section labels written as `// code comments`; the enquiry form
-  with a live preview of the exact message, in a terminal-like pane with a
-  caret.
+The sketch is honest about itself: the note under it says it is a quick sketch
+by the page and not client work. The four sample businesses have no names or
+numbers that could pass for real clients. Keep it that way.
 
 ### Tokens
 
-Set per theme with `data-theme` on each chapter; every component uses tokens,
-so it works on either.
+Set per section with `data-theme`. Ratios are against `--bg` / `--surface`.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#d4d9e9` | `#0f0f12` | Page |
-| `--surface` | `#e4e7f2` | `#1a1a20` | Cards, the form |
-| `--ink` | `#0e0f13` (13.6:1) | `#eef0f6` (16.8:1) | Headings, body emphasis |
-| `--muted` | `#3f4453` (6.9:1) | `#a4a8b6` (8.1:1) | Body text |
-| `--faint` | `#525767` (5.1:1) | `#8a8e9c` (5.9:1) | Labels, footnotes |
-| `--accent` | `#6f5219` bronze (5.1:1) | `#d4b36a` gold (9.5:1) | Comment slashes, edges, focus |
-| `--gilt` | bronze gradient (weakest 3.7:1) | gold gradient (weakest 5.3:1) | The `_accent` end of headings: display sizes only |
-| `--edge` | `#525767` | `#8a8e9c` | Form field edges (must be seen to be used) |
-| `--line`, `--rule` | translucent | translucent | Decorative rules only |
+| `--bg` | `#d4d9e9` | `#10132a` | Page |
+| `--surface` | `#e6e9f4` | `#1a1e3a` | Form fields, papers |
+| `--ink` | `#0e0f13` (13.6 / 15.8) | `#eef0fa` (16.1 / 14.3) | Headings, body emphasis |
+| `--muted` | `#3f4453` (6.9 / 8.0) | `#b0b6cf` (9.1 / 8.1) | Body text |
+| `--edge` | `#525767` (5.1) | `#949bb8` (6.7) | Field and chip edges |
+| `--accent` | `#6f5219` bronze (5.1 / 6.0) | `#d4b36a` gold (9.1 / 8.1) | Checks, focus, the flag |
+| `--error` | `#9a2f12` (5.3 / 6.2) | `#f3ab92` (9.6 / 8.6) | Form errors |
+| `--btn` on `--btn-ink` | ink on paper (17.3) | gold on black (9.3) | The main button |
+| `--line` | translucent | translucent | Decoration only |
 
-Contrast is measured against each theme's `--bg` (and `--surface`, where it
-is higher). Gold text is never used on the light theme: there it is bronze.
+The dark is the indigo of the light page gone to night, not black: it keeps the
+two halves in one family and lets the gold be the only warm thing.
 
-**Buttons are pills** (after the owner's Pangram reference, 2026-10-10: the
-square, gold-edged buttons were the most visible leftover of version 2). The
-main action is solid: ink on a light page, paper on a dark one. The other is
-an outline in the text colour, not gold. On hover a fill swells from the
-middle: gold for the main action, ink for the outline. Gold appears when you
-reach for it. Chips, the language button and the "Most requested" flag are
-pills too; the menu button is round. Cards stay square: controls are round,
-surfaces are not.
+### Rooms
 
-**Type:** Mona Sans (GitHub, OFL), variable in weight (200–900) and width
-(75–125%). Headlines: 125% width, weight 300, capitals. Reading text: 100%
-width, 17px, line height 1.65. Small UI (buttons, nav): 125% width capitals,
-as in both references. JetBrains Mono (OFL) only where the content is
-code-like: the `//` labels, the readout, tags, the message preview. Both
-self-hosted, latin + latin-ext (Latvian diacritics checked glyph by glyph).
+On the first screen the colours follow the answers: `html[data-for][data-feel]`
+in `style.css`. Four businesses times three feelings make twelve rooms. Calm is
+a light tint, bold is one full colour, elegant is dark (there `sketch.js` also
+switches the section and the header to `data-theme="dark"`).
 
-**Motion:** one choreographed load moment (the monogram's layers come together
-from depth; the headline rises), then motion only in answer to the visitor:
-scroll (chapters, the work frame tipping up, the process rule filling) and
-pointer (monogram, light, rulers). Only `opacity` and `transform` animate.
-Under `prefers-reduced-motion` all of it is off and the page is a still
-document.
+| | |
+|---|---|
+| `--room` | the page behind it all; carries the page's own text |
+| `--s-bg`, `--s-ink`, `--s-soft` | the sample site: page, headline, small text |
+| `--s-pop`, `--s-on` | its button, and the text on it |
+| `--s-panel` | its window bar |
 
-**The monogram:** `assets/mark.webp` is the AX cut out of `logo-full.jpg` with
-real transparency (alpha from brightness, colour un-premultiplied from the
-black). It sits on any background. Version 2's blend-mode trick (`contrast` +
-`mix-blend-mode: lighten` on an exact `#11100e`) is gone, and with it the
-rule that the page must be the logo's black.
+Weakest pair in all twelve, measured 2026-12-27: page text 8.3, page body 6.4,
+field edges 3.1 (needs 3), sample headline 8.5, sample small text 6.7, sample
+button 5.8. **A new business or feeling needs all six measured.**
+
+### Type
+
+Mona Sans only, for everything that is read, in sentence case. Headlines are
+wide (125%) and regular in weight, close-set. JetBrains Mono is left only for
+the message preview's code-like parts. The first headline is sized in CSS from
+its number of letters (`--chars`, counted by the template), so it fills the
+width in any language without a script.
+
+### The objects
+
+The wheel, cup, lens, bottle, the three service shapes and the still monogram
+are our own models, made for this site in Blender and rendered at 900px with a
+transparent background. None is stock and none is a photo of a real product.
+The scripts that made them are not in this repository, because everything here
+is public. The turning monogram (`assets/gold.js`) is the logo's own outline
+with thickness, drawn with plain WebGL from `mark3d.bin` (10 KB); where WebGL is
+missing, or before it starts, `mark-gold.webp` is shown.
+
+### Motion
+
+- **On for everybody by default, also where the computer asks for less motion.**
+  That is the owner's decision (2026-12-27, for both sites). The switch at the
+  bottom of the page turns it off and is remembered. Read
+  `html[data-motion]` in CSS and scripts, never the media query, and test with
+  it off too.
+- **Time, never scroll position.** A script sets an attribute, CSS transitions
+  of `transform` and `opacity` do the move. Nothing is tied to the wheel.
+- One arrival (the window, phone and object come in), one answer (the sketch
+  goes back to grid paper and is redrawn), the dealt papers, the turning gold.
+  No fade-up on every section.
 
 ### How it was derived
 
-ui-ux-pro-max (`50d8a7d`, data files read directly):
-
-| Query | Result | Used? |
+| Source | Said | Used? |
 |---|---|---|
-| Product: creative / marketing agency | Motion-Driven, Storytelling-Driven, "wow-factor necessary" | Yes: one wow moment (the hero), storytelling as chapters. |
-| Style: `parallax storytelling` | Full-screen chapters, 3–5 depth layers, sticky sections, reduced-motion fallback | Chapters and layered depth, yes. Scroll-jacking, no (below). |
-| Style: `kinetic typography` | Text as the main visual, variable fonts | Headline as the visual, fitted to the width. No per-letter animation. |
-| Typography: `developer` | Developer Mono (JetBrains Mono + IBM Plex Sans), Modern Dark Cinema (Inter) | JetBrains Mono kept for code-like text. Body/display went to Mona Sans instead: it is GitHub's own face and it was one of the owner's references. |
-| UX: motion sensitivity | "Parallax/scroll-jacking causes nausea; honor prefers-reduced-motion" | Followed. |
-
-Anthropic's frontend-design guidance was applied as a check against generic
-output: no numbering where there is no sequence (only the process steps are
-numbered), no fade-up on every section, sentence-case labels instead of
-tracked capitals, one bold place.
+| ui-ux-pro-max, design system for a small web studio | Storytelling chapters, "Product Demo + Features", minimalism | Yes: the demo is the hero, the rest is quiet. |
+| ui-ux-pro-max, UX: live updates | One status message, not one per change | Yes: `#sketch-status` says "Sketch: Café, Elegant". |
+| ui-ux-pro-max, UX: motion | Honour reduced motion | Overridden by the owner; replaced by a visible switch. |
+| frontend-design | Boldness in one place; no label above every heading; no second colour in headings; no capitals for labels | Yes. This removed version 3's `// labels`, gold heading ends and capitals. |
 
 ## Overrides, and why
 
 - **No scroll-jacking.** The Citrix site turns one wheel tick into one page.
-  Here the wheel scrolls normally and the pages slide over each other instead.
+  Here the page scrolls normally.
   Hijacked scrolling breaks the brief form, find-in-page, keyboard scrolling
   and menu jumps, and the ui-ux-pro-max UX data flags it as a motion-sickness
-  trigger. If the owner wants hard page snapping later, it is one CSS line
-  (`scroll-snap-type: y proximity` on `html`, `scroll-snap-align: start` on
-  `.chapter`), but test the form chapter first: it is taller than a screen.
-- **The headline is one colour.** The `_accent` end is gold on every other
-  heading. In the hero the gold monogram sits behind the words, and bronze
-  letters over gold metal did not read, so the hero keeps the gold for the
-  object alone.
-- **No GSAP, no three.js:** the site still ships no dependencies. The 3D
-  monogram is CSS 3D transforms on stacked images; the chapters are one small
-  script.
+  trigger.
+- **Motion ignores the computer's reduced-motion setting** unless the visitor
+  uses the switch. See Motion above; do not "fix" this without asking the owner.
+- **No GSAP, no three.js:** the site still ships no dependencies. The objects
+  are pictures, the depth is CSS 3D transforms, and the monogram is about 150
+  lines of WebGL.
 - **No testimonials section:** the pattern asks for social proof. There are no
   client testimonials yet, and inventing them is worse than leaving the slot
   out.
@@ -159,45 +151,42 @@ held back:
 
 ## Height, not just width (2026-09-26, still true)
 
-Display sizes use `min()` of a width-based and a height-based value, and the
-hero headline is capped at 20% of the window height when it is fitted. Width
-alone put the hero call to action below the fold on every common laptop:
-1536x700 (1920x1080 at 125% Windows scaling), 1366x625 and 1280x590. Test the
-fold at those sizes, in both languages; Latvian runs longer.
+Display sizes use `min()` of a width-based and a height-based value. Width alone
+put the first button below the fold on every common laptop: 1536x700 (1920x1080
+at 125% Windows scaling), 1366x625 and 1280x590. Test the fold at those sizes,
+in both languages; Latvian runs longer.
 
-- **Menu targets sit on each chapter's `.wrap`**, not on the `<section>`, so a
-  menu jump lands on the label, not on padding.
-- **Chapters centre their content below the fixed header**, and only begin to
-  sink once the next chapter covers their bottom quarter, so a menu jump finds
-  the chapter still.
-- **The Work screenshot crops from the bottom** on a short window and shows
-  whole on a tall one.
+Measured on 2026-12-27 (version 4): "Request a quote" is fully on the first
+screen at 1280x590, 1366x625, 1536x700, 1665x895 and 1920x950 in both
+languages; no horizontal scroll at 360, 390, 768, 1024, 1280, 1366, 1536, 1665
+and 1920 wide. On a phone the sketch comes before the questions, so a tap
+visibly changes it.
 
-Measured on 2026-10-10 (version 3): no horizontal scroll at 360, 390, 768,
-1280, 1366, 1536 and 1920 wide in either language; the hero's call to action
-is on the first screen at 1280x590, 1366x625, 1536x700 and 1920x950 in both.
-The enquiry chapter (about 900px) cannot fit any of these; it lands with the
-heading and the first question visible.
+## Earlier versions, for the record
 
-## Version 2: premium (2026-09-26), for the record
+- **Version 3 (2026-10-10), "made to measure":** full-screen chapters sliding
+  over each other, one capitals headline, the monogram behind it, rulers and a
+  pointer readout. After the owner's references Noomo and Citrix / Red Bull
+  Racing. Its periwinkle page, Mona Sans and pill buttons live on.
+- **Version 2 (2026-09-26), "premium":** Cormorant and Montserrat, black and
+  gold.
 
-Exaggerated minimalism in black and gold: Cormorant + Montserrat (ui-ux-pro-max
-"Luxury Serif"), the page background fixed to the logo's own `#11100e`, one
-theme. Replaced by version 3 at the owner's request. Its full reasoning is in
-git history.
+Their full reasoning is in git history.
 
 ## Anti-patterns for this site
 
 - The name in capitals. It is always written **AmziXz** (owner, 2026-10-10),
   so nothing that shows it may use `text-transform: uppercase`.
 - Gold text on a light page (use `--accent`, which is bronze there).
-- `--gilt` on body-size text.
-- Rounded "friendly SaaS" cards or soft drop shadows on cards (controls are
-  pills; surfaces stay square).
+- A second colour inside a heading, labels above headings, capitals for labels.
+- Rows of identical rounded cards. Lists here are text and hairlines; only
+  things that are objects (window, phone, paper) have a shadow.
+- A sample business that could be mistaken for a real client.
 - Gold outlines on buttons (the version 2 look).
 - Emoji as icons.
-- Scroll-jacking, or motion that ignores `prefers-reduced-motion`.
+- Scroll-jacking, motion tied to the scroll position, or motion the switch does
+  not stop.
 - Any claim about a project that the owner has not confirmed.
-- Prices on one engagement but not the others (see README, Pricing).
+- A price on one service but not the others (see README, Pricing).
 - Hover-only affordances: hover styles are gated behind
   `@media (hover: hover) and (pointer: fine)`.

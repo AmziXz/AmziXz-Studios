@@ -9,7 +9,7 @@
 #   - Katram tekstam jāpaliek pēdiņās "…".
 #   - Ja tekstā vajag pēdiņas, lietojiet latviešu „šādas”.
 #   - Rindas, kas sākas ar #, ir piezīmes kā šī. Lapā tās neparādās.
-#   - "_accent" teksti ir virsraksta zeltītās beigas.
+#   - "_accent" teksti ir virsraksta otrā puse.
 #   - en.yml ir tieši tādas pašas atslēgas. Ja šeit pievienojat vai dzēšat
 #     rindu, dariet to pašu tur.
 #
@@ -22,7 +22,7 @@ meta:
   title: "AmziXz Studios · Mājaslapu un lietotņu izstrāde pēc pasūtījuma"
   description: "AmziXz Studios izstrādā mājaslapas un lietotnes pēc Jūsu vajadzībām par fiksētu cenu, ko saskaņojam pirms darba sākuma. Viss pirmkods pieder Jums."
   share_description: "Mājaslapas un lietotnes pēc Jūsu vajadzībām par iepriekš saskaņotu, fiksētu cenu. Viss pirmkods pieder Jums."
-  share_image_alt: "AmziXz Studios logotips, zelts uz melna fona"
+  share_image_alt: "„You ask, we deliver.” blakus parauga mājaslapai pārlūka logā ar auto riteni priekšplānā"
   # Ko meklētājprogrammas nolasa par uzņēmumu (lapā neredzams)
   schema_description: "Mājaslapu un lietotņu izstrāde pēc pasūtījuma par fiksētu cenu."
   schema_offers:
@@ -36,32 +36,85 @@ ui:
   language: "Valoda"
   menu: "Izvēlne"
   enquire: "Sazināties"
-  # Mazais mājiens pirmā ekrāna apakšā
-  scroll: "Ritiniet"
+  # Slēdzis lapas apakšā: izslēdz visu, kas kustas
+  motion: "Kustība"
+  motion_on: "Ieslēgta"
+  motion_off: "Izslēgta"
 
 nav:
   services: "Pakalpojumi"
-  work: "Darbi"
   process: "Darba gaita"
-  engagements: "Sadarbība"
+  work: "Darbi"
   faq: "Jautājumi"
 
 hero:
-  label: "Mājaslapas un lietotnes"
+  # Virsraksts: pirmā puse, tad otrā
   title: "Jūs vēlaties,"
   title_accent: "mēs izdarām."
   lede: "Izstrādājam pēc Jūsu vajadzībām par cenu, ko saskaņojam pirms darba sākuma, un nododam Jums visu pirmkodu. Bez gataviem šabloniem. Bez ikmēneša saistībām."
   cta: "Pieprasīt piedāvājumu"
-  secondary: "Ko mēs veidojam"
-  # Trīs faktu rinda pirmā ekrāna apakšā
+  # Trīs īsi fakti zem pirmā ekrāna
   facts:
     - "Latvijā, klientiem visā pasaulē"
     - "Fiksēta cena, saskaņota iepriekš"
     - "Kods pieder Jums"
 
+# Skice pirmajā ekrānā: apmeklētājs izvēlas uzņēmumu un noskaņu, un blakus
+# tiek uzzīmēta neliela parauga mājaslapa. Tikai paraugi, nekad īsti klienti:
+# to pasaka piezīme zem tās.
+sketch:
+  for_question: "Kam vajadzīga mājaslapa?"
+  name_question: "Kā to sauc?"
+  feel_question: "Kādai tai jābūt?"
+  note: "Ātra skice, ko uzzīmē šī lapa, nevis klienta darbs. Jūsu mājaslapu veidojam tieši Jums."
+  # To nolasa ekrāna lasītāji, kad skice mainās: „Skice: Kafejnīca, Mierīga”
+  status: "Skice"
+  # Adrese, kas redzama, pirms apmeklētājs ieraksta nosaukumu
+  address: "jusu-vards.lv"
+  # Nemainiet „code” rindas: pēc tām tiek izvēlēti attēli un krāsas.
+  businesses:
+    - code: "garage"
+      name: "Autoserviss"
+      brand: "Jūsu autoserviss"
+      headline: "Salabots kārtīgi jau pirmajā reizē."
+      line: "Bremzes, piekare un apkope. Cenu uzzināsiet, pirms sākam."
+      button: "Pieteikt apkopi"
+      menu: ["Pakalpojumi", "Cenas", "Kontakti"]
+      facts: ["Bremzes", "Piekare", "Apkope"]
+    - code: "cafe"
+      name: "Kafejnīca"
+      brand: "Jūsu kafejnīca"
+      headline: "Laba kafija, lēni rīti."
+      line: "Brokastis līdz pusdienlaikam un kūkas, kamēr vien ir."
+      button: "Rezervēt galdiņu"
+      menu: ["Ēdienkarte", "Darba laiks", "Kontakti"]
+      facts: ["Atvērts 8–18", "Brokastis līdz 12", "Suņi ir gaidīti"]
+    - code: "photo"
+      name: "Fotogrāfs"
+      brand: "Jūsu vārds"
+      headline: "Diena tāda, kādu to jutāt."
+      line: "Kāzas, portreti un ģimenes dabiskā gaismā."
+      button: "Skatīt fotogrāfijas"
+      menu: ["Portfolio", "Cenas", "Par mani"]
+      facts: ["Kāzas", "Portreti", "Ģimenes"]
+    - code: "salon"
+      name: "Skaistuma salons"
+      brand: "Jūsu salons"
+      headline: "Stunda, kas pieder tikai Jums."
+      line: "Āda, mati un rokas pēc pieraksta."
+      button: "Pieteikt vizīti"
+      menu: ["Procedūras", "Cenas", "Pieraksts"]
+      facts: ["Āda", "Mati", "Rokas"]
+  feelings:
+    - code: "calm"
+      name: "Mierīga"
+    - code: "bold"
+      name: "Drosmīga"
+    - code: "elegant"
+      name: "Eleganta"
+
 standard:
-  label: "Mūsu pieeja"
-  # Lielais teikums: before + accent (zeltīts) + after
+  # Lielais teikums: before + accent + after, viens teikums
   statement_before: "Katrs projekts sākas ar"
   statement_accent: "fiksētu cenu"
   statement_after: "un noslēdzas ar to, ka katra koda rindiņa pieder Jums."
@@ -77,22 +130,75 @@ standard:
       text: "Ja Jūsu projektam neesam īstie, pasakām to uzreiz un, ja varam, iesakām, kur vērsties."
 
 services:
-  label: "Ko mēs veidojam"
-  title: "Trīs lietas,"
-  title_accent: "ko darām kārtīgi."
-  lede: "Katram pakalpojumam sagatavojam atsevišķu piedāvājumu. Pastāstiet, ko veidojat, un mēs pateiksim, kas tam nepieciešams."
-  # Vārds, kas parādās katras rindas beigās, uzbraucot ar peli
-  go: "Sazināties"
+  title: "Sāciet ar ieceri,"
+  title_accent: "nevis cenrādi."
+  lede: "Izvēlieties sev tuvāko variantu, un mēs to precīzi novērtēsim. Katra cena tiek fiksēta pirms darba sākuma."
+  cta: "Sazināties"
+  # Trīs varianti. kind: ar kuru atbildi sākas pieteikums (1 = pirmā sadaļā
+  # contact, kinds). flag: maza uzlīme blakus vai "", ja tās nav.
   items:
-    - title: "Mājaslapas"
-      text: "Uzņēmumu mājaslapas, vienas lapas mājaslapas un portfolio, no vienas lapas līdz plašai mājaslapai ar daudzām sadaļām."
-    - title: "Lietotnes"
-      text: "Tīmekļa un datora lietotnes, kas veidotas atbilstoši tam, kā Jūs patiešām strādājat."
-    - title: "Publicēšana un atbalsts"
-      text: "Publicēšana Jūsu domēnā, rūpīga nodošana un, ja vēlaties, uzturēšana arī pēc palaišanas."
+    - name: "Vienas lapas mājaslapa"
+      note: "Parasti gatava visātrāk"
+      flag: ""
+      kind: 2
+      picture: "/assets/shape-landing.webp"
+      points:
+        - "Viena lapa, kas apmeklētājus pārvērš klientos"
+        - "Pielāgota visiem ekrāniem, gaišajā un tumšajā režīmā"
+        - "Publicēta Jūsu domēnā"
+    - name: "Pilna mājaslapa"
+      note: "Šeit nonāk lielākā daļa projektu"
+      flag: "Pieprasītākā"
+      kind: 1
+      picture: "/assets/shape-website.webp"
+      points:
+        - "Vairākas lapas un sadaļas"
+        - "Optimizēta meklētājprogrammām un ātra"
+        - "Vairākās valodās, ja nepieciešams"
+        - "Pirmkods un nodošana iekļauti cenā"
+    - name: "Lietotne"
+      note: "Apjomu nosakām kopā pirms darba sākuma"
+      flag: ""
+      kind: 3
+      picture: "/assets/shape-application.webp"
+      points:
+        - "Tīmekļa vai datora lietotne"
+        - "Pielāgota Jūsu darba procesiem"
+        - "Iespējams ilgtermiņa atbalsts"
+  care_title: "Publicēšana un atbalsts"
+  care_text: "Publicēšana Jūsu domēnā, rūpīga nodošana un, ja vēlaties, uzturēšana arī pēc palaišanas."
+
+process:
+  title: "Kā norit"
+  title_accent: "projekts."
+  lede: "Bez pārdošanas zvaniem un liekas birokrātijas. Lai sāktu, pietiek ar vienu ziņu."
+  steps:
+    - title: "Saruna"
+      text: "Uzrakstiet mums WhatsApp, Discord vai e-pastā, ko veidojat un aptuveni kad tas nepieciešams, un pievienojiet piemērus, kas Jums patīk."
+    - title: "Fiksēts piedāvājums"
+      text: "Mēs atsūtām darba apjomu, fiksētu cenu un termiņu. Ja Jūsu projektam neesam īstie, pasakām to atklāti."
+    - title: "Izstrāde un nodošana"
+      text: "Darba gaitai varat sekot līdzi visu laiku. Beigās saņemat gatavo darbu, pirmkodu un visu, kas nepieciešams tā uzturēšanai."
+  # Trīs lapas blakus soļiem
+  paper_message: "Jūsu ziņa"
+  paper_quote: "Jūsu piedāvājums"
+  paper_files: "Pieder Jums"
+  quote_rows:
+    - label: "Apjoms"
+      value: "Pierakstīts"
+    - label: "Cena"
+      value: "Fiksēta"
+    - label: "Termiņš"
+      value: "Saskaņots"
+  quote_note: "Saskaņots pirms darba sākuma."
+  files:
+    - "lapas/"
+    - "stili/"
+    - "atteli/"
+    - "ka-palaist.md"
+  files_note: "Viss pirmkods, nodots Jums."
 
 work:
-  label: "Jaunākie darbi"
   title: "Darbi, kurus varat"
   title_accent: "apskatīt."
   tag: "Personīgā mājaslapa"
@@ -107,66 +213,19 @@ work:
       value: "HTML, CSS, JS, bez ietvariem"
     - label: "Mitināšana"
       value: "GitHub Pages"
+  # Divas pogas virs attēla
+  dark: "Tumšais"
+  light: "Gaišais"
   cta: "Apmeklēt mājaslapu"
-  visit_label: "Atvērt amzixz.me"
   # Kurp ved kartīte, adrese mazajā pārlūka joslā un attēls
   url: "https://amzixz.me/lv/"
-  address: "amzixz.me/lv"
-  image: "/assets/work-amzixz-lv.webp"
+  address: "amzixz.me"
+  image_dark: "/assets/work-dark-lv.webp"
+  image_light: "/assets/work-light-lv.webp"
+  image_phone: "/assets/work-phone-lv.webp"
   image_alt: "amzixz.me sākumlapa tumšajā režīmā: portrets purpura gaismas lokā, virsraksts „Ziņkārīgs par visu. Lielāko daļu arī būvēju.” un vārds AmziXz lapas lejasdaļā."
 
-process:
-  label: "Darba gaita"
-  title: "Kā norit"
-  title_accent: "projekts."
-  lede: "Bez pārdošanas zvaniem un liekas birokrātijas. Lai sāktu, pietiek ar vienu ziņu."
-  # Rādās kā 01, 02, 03 šādā secībā
-  steps:
-    - title: "Saruna"
-      text: "Uzrakstiet mums WhatsApp, Discord vai e-pastā, ko veidojat un aptuveni kad tas nepieciešams, un pievienojiet piemērus, kas Jums patīk."
-    - title: "Fiksēts piedāvājums"
-      text: "Mēs atsūtām darba apjomu, fiksētu cenu un termiņu. Ja Jūsu projektam neesam īstie, pasakām to atklāti."
-    - title: "Izstrāde un nodošana"
-      text: "Darba gaitai varat sekot līdzi visu laiku. Beigās saņemat gatavo darbu, pirmkodu un visu, kas nepieciešams tā uzturēšanai."
-
-engagements:
-  label: "Sadarbība"
-  title: "Sāciet ar ieceri,"
-  title_accent: "nevis cenrādi."
-  lede: "Izvēlieties sev tuvāko variantu, un mēs to precīzi novērtēsim. Katra cena tiek fiksēta pirms darba sākuma."
-  cta: "Sazināties"
-  note: "Cena bez darba apjoma ir minējums. Jūsu cena tiek fiksēta pirms darba sākuma."
-  # flag: zeltītā birka virs kartītes. Atstājiet "", ja nevajag. Kartīte ar
-  # birku ir izcelta.
-  tiers:
-    - name: "Vienas lapas mājaslapa"
-      price: "Cena pēc pieprasījuma"
-      price_note: "Parasti gatava visātrāk"
-      flag: ""
-      points:
-        - "Viena lapa, kas apmeklētājus pārvērš klientos"
-        - "Pielāgota visiem ekrāniem, gaišajā un tumšajā režīmā"
-        - "Publicēta Jūsu domēnā"
-    - name: "Pilna mājaslapa"
-      price: "Cena pēc pieprasījuma"
-      price_note: "Šeit nonāk lielākā daļa projektu"
-      flag: "Pieprasītākā"
-      points:
-        - "Vairākas lapas un sadaļas"
-        - "Optimizēta meklētājprogrammām un ātra"
-        - "Vairākās valodās, ja nepieciešams"
-        - "Pirmkods un nodošana iekļauti cenā"
-    - name: "Lietotne"
-      price: "Cena pēc pieprasījuma"
-      price_note: "Apjomu nosakām kopā pirms darba sākuma"
-      flag: ""
-      points:
-        - "Tīmekļa vai datora lietotne"
-        - "Pielāgota Jūsu darba procesiem"
-        - "Iespējams ilgtermiņa atbalsts"
-
 faq:
-  label: "Jautājumi"
   title: "Ko vērts zināt"
   title_accent: "jau sākumā."
   items:
@@ -180,7 +239,6 @@ faq:
       answer: "Bieži vien neko, izņemot domēnu. Statiskas mājaslapas var bez maksas mitināt GitHub Pages, tāpat kā šo vietni un amzixz.me. Ja projektam vajadzīgs serveris vai maksas pakalpojumi, pastāstām, cik tie izmaksā, pirms pieņemat lēmumu."
 
 contact:
-  label: "Pieteikumi"
   title: "Pastāstiet, ko"
   title_accent: "veidojat."
   lede: "Atbildiet uz trim jautājumiem un nosūtiet pieteikumu sev ērtākajā veidā. Lai sagatavotu piedāvājumu, pietiek ar aptuvenu ideju."
@@ -212,6 +270,12 @@ contact:
   message_kind: "Projekts"
   message_when: "Termiņš"
   message_name: "Vārds"
+  # Pirmajā ekrānā izvēlētais, kas nonāk ziņā
+  sketch_label: "No Jūsu skices"
+  sketch_remove: "Neiekļaut"
+  message_for: "Kam"
+  message_brand: "Nosaukums"
+  message_feel: "Noskaņa"
   message_signature: "(nosūtīts no studios.amzixz.me)"
   email_subject: "Projekta pieteikums"
   # Ziņas priekšskatījuma virsraksts blakus formai
@@ -236,7 +300,6 @@ footer:
 # Lapa, kas parādās, ja adrese neeksistē
 not_found:
   title: "AmziXz Studios · Lapa nav atrasta"
-  label: "Kļūda 404"
   heading: "Šīs lapas"
   heading_accent: "šeit nav."
   text: "Saite var būt novecojusi vai adrese ievadīta kļūdaini. Viss šajā vietnē atrodas vienā lapā, tāpēc sāciet no sākuma."

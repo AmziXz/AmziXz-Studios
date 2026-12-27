@@ -32,13 +32,15 @@ before switching machines.**
 ## The pages are templates
 
 `index.html` and `lv/index.html` are front matter only. The page is
-`_layouts/home.html`; **every word** is in `_data/lang/en.yml` and
+`_layouts/home.html` with `_includes/sample.html`; **every word** is in `_data/lang/en.yml` and
 `_data/lang/lv.yml`. GitHub Pages builds them with Jekyll in strict mode, so a
 missing translation key fails the build instead of publishing a blank.
 
 - Never put wording in the template. Add a key to **both** language files.
 - The owner edits the `.yml` files directly on github.com. Keep their comments,
   their order (top to bottom = the page), and the "keep the quotes" rules.
+- In the `sketch` section the `code:` values (`garage`, `calm`, …) are not
+  wording: `style.css` and the picture names use them. Never translate them.
 - Every output in the template goes through `| escape` (or `| jsonify` inside
   JSON-LD).
 
@@ -61,12 +63,17 @@ npm run check   # translation files: same keys, same list lengths
   (`package.json`, `serve.js`, `check.js`) from being published; add any new
   tooling file to its `exclude` list.
 - After changing anything in `/assets`, add one to `asset_version` in
-  `_config.yml`. Every page follows. Currently `9`.
+  `_config.yml`. Every page follows. Currently `10`.
 - Run `npm run check`, and build once with real Jekyll if you changed the
   template: the preview matches it, but GitHub is the one that publishes.
-- The page has two themes, set per chapter with `data-theme`. New text
-  colours are tokens defined for both; measure each against its theme's
-  `--bg` and `--surface`. `--gilt` is for display-size type only.
+- The page has two themes, set per section with `data-theme`, and twelve
+  "rooms" on the first screen. New text colours are tokens defined for both
+  themes; measure each against its theme's `--bg` and `--surface`, and a new
+  room as MASTER.md, "Rooms", says.
+- **Motion is on by default for everyone** (the owner's request, December
+  2026). The switch at the bottom of the page turns it off: read `data-motion`
+  on `<html>`, never the media query, and test with it off too. Never tie a
+  move to the scroll position.
 - **Nothing goes on the page that the owner hasn't confirmed.** Recent work is
   live, confirmed and defensible, or it is not there. See MASTER.md, "Content
   rule", for what is being held back and why.
