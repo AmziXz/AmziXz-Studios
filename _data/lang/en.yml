@@ -9,7 +9,7 @@
 #   - Keep the double quotes around every text.
 #   - To use a double quote inside a text, use the curly ones: “like this”.
 #   - Lines starting with # are notes like this one. They never show on the site.
-#   - "_accent" texts are the gold end of a heading.
+#   - "_accent" texts are the second half of a heading.
 #   - lv.yml has exactly the same keys. If you add or remove a line here, do
 #     the same there.
 #
@@ -22,7 +22,7 @@ meta:
   title: "AmziXz Studios · Websites and applications, made to measure"
   description: "AmziXz Studios builds websites and applications to your brief, at a fixed price agreed before any work starts. You keep the source."
   share_description: "Websites and applications built to your brief, at a fixed price agreed up front. You keep the source."
-  share_image_alt: "AmziXz Studios logo, gold on black"
+  share_image_alt: "“You ask, we deliver.” beside a sample website in a tilted browser window, with a car wheel in front of it"
   # What search engines read about the business (not visible on the page)
   schema_description: "Website and application development, built to a brief at a fixed price."
   schema_offers:
@@ -36,32 +36,85 @@ ui:
   language: "Language"
   menu: "Menu"
   enquire: "Enquire"
-  # The small hint at the bottom of the first screen
-  scroll: "Scroll"
+  # The switch at the bottom of the page: it turns the moving parts off
+  motion: "Motion"
+  motion_on: "On"
+  motion_off: "Off"
 
 nav:
   services: "Services"
-  work: "Work"
   process: "Process"
-  engagements: "Engagements"
-  faq: "FAQ"
+  work: "Work"
+  faq: "Questions"
 
 hero:
-  label: "Websites & applications"
+  # The headline: the first half, then the second
   title: "You ask,"
   title_accent: "we deliver."
   lede: "Built to your brief, at a price fixed before we start, and handed over with every line of source. No templates. No monthly lock-in."
   cta: "Request a quote"
-  secondary: "What we make"
-  # The small line of three facts at the bottom of the first screen
+  # The small line of three facts under the first screen
   facts:
     - "Latvia, working worldwide"
     - "Fixed price, agreed first"
     - "Your code, yours to keep"
 
+# The sketch on the first screen: a visitor picks a business and a feeling,
+# and a small sample website is drawn beside it. Samples only, never real
+# clients: the note under it says so.
+sketch:
+  for_question: "What is the website for?"
+  name_question: "What is it called?"
+  feel_question: "How should it feel?"
+  note: "A quick sketch by this page, not client work. Yours is designed for you."
+  # Read out by screen readers when the sketch changes: "Sketch: Café, Calm"
+  status: "Sketch"
+  # The address shown before a visitor types a name
+  address: "your-name.lv"
+  # Do not change the "code" lines: the pictures and colours go by them.
+  businesses:
+    - code: "garage"
+      name: "Car workshop"
+      brand: "Your workshop"
+      headline: "Fixed right, first time."
+      line: "Brakes, suspension and servicing. You see the price before we start."
+      button: "Book a service"
+      menu: ["Services", "Prices", "Contact"]
+      facts: ["Brakes", "Suspension", "Servicing"]
+    - code: "cafe"
+      name: "Café"
+      brand: "Your café"
+      headline: "Good coffee, slow mornings."
+      line: "Breakfast until noon, and cake for as long as it lasts."
+      button: "Book a table"
+      menu: ["Menu", "Hours", "Find us"]
+      facts: ["Open 8–18", "Breakfast till 12", "Dogs welcome"]
+    - code: "photo"
+      name: "Photographer"
+      brand: "Your name"
+      headline: "The day, the way it felt."
+      line: "Weddings, portraits and families, in natural light."
+      button: "See the photos"
+      menu: ["Portfolio", "Prices", "About"]
+      facts: ["Weddings", "Portraits", "Families"]
+    - code: "salon"
+      name: "Beauty salon"
+      brand: "Your salon"
+      headline: "An hour that is only yours."
+      line: "Skin, hair and hands, by appointment."
+      button: "Book a visit"
+      menu: ["Treatments", "Prices", "Visit"]
+      facts: ["Skin", "Hair", "Hands"]
+  feelings:
+    - code: "calm"
+      name: "Calm"
+    - code: "bold"
+      name: "Bold"
+    - code: "elegant"
+      name: "Elegant"
+
 standard:
-  label: "Our standard"
-  # The big sentence reads: before + accent (gold) + after
+  # The big sentence reads: before + accent + after, one sentence
   statement_before: "Every project starts with a"
   statement_accent: "fixed price"
   statement_after: "and ends with you owning every line of it."
@@ -77,22 +130,75 @@ standard:
       text: "If a project is not a fit, we say so up front, and point you somewhere better if we can."
 
 services:
-  label: "What we make"
-  title: "Three things,"
-  title_accent: "done properly."
-  lede: "Each one is quoted on its own scope. Tell us what you are building and we will tell you what it takes."
-  # The word that appears on hover at the end of each row
-  go: "Enquire"
+  title: "Start from a shape,"
+  title_accent: "not a price list."
+  lede: "Pick the closest fit and we will price it properly. Every quote is fixed before work begins."
+  cta: "Enquire"
+  # Three shapes. kind: which answer the enquiry form starts on (1 = the first
+  # one in contact, kinds). flag: a small label beside it, or "" for none.
   items:
-    - title: "Websites"
-      text: "Business sites, landing pages and portfolios, from a single page to a full multi-page site."
-    - title: "Applications"
-      text: "Web and desktop applications, built around the way you actually work."
-    - title: "Launch & care"
-      text: "Deployment on your domain, a proper handover, and optional maintenance after launch."
+    - name: "Landing Page"
+      note: "Usually the fastest to ship"
+      flag: ""
+      kind: 2
+      picture: "/assets/shape-landing.webp"
+      points:
+        - "One page, built to convert"
+        - "Responsive, light and dark"
+        - "Deployed on your domain"
+    - name: "Full Website"
+      note: "Most projects land here"
+      flag: "Most requested"
+      kind: 1
+      picture: "/assets/shape-website.webp"
+      points:
+        - "Multiple pages and sections"
+        - "Search-engine ready, fast by default"
+        - "Multi-language if you need it"
+        - "Source and handover included"
+    - name: "Application"
+      note: "Scoped together before we start"
+      flag: ""
+      kind: 3
+      picture: "/assets/shape-application.webp"
+      points:
+        - "Web or desktop application"
+        - "Built around your actual workflow"
+        - "Ongoing support available"
+  care_title: "Launch & care"
+  care_text: "Deployment on your domain, a proper handover, and optional maintenance after launch."
+
+process:
+  title: "How a project"
+  title_accent: "runs."
+  lede: "No sales call and no paperwork. A message is enough to start."
+  steps:
+    - title: "Conversation"
+      text: "Message us on WhatsApp, Discord or by email with what you are building, roughly when you need it, and any examples you like."
+    - title: "A fixed quote"
+      text: "We come back with the scope, a fixed price and a timeline. If it is not a fit, we say so."
+    - title: "Build & handover"
+      text: "You see progress as it happens. At the end you get the finished work, the source, and everything needed to run it."
+  # The three papers beside the steps
+  paper_message: "Your message"
+  paper_quote: "Your quote"
+  paper_files: "Yours to keep"
+  quote_rows:
+    - label: "Scope"
+      value: "Written down"
+    - label: "Price"
+      value: "Fixed"
+    - label: "Timeline"
+      value: "Agreed"
+  quote_note: "Agreed before any work starts."
+  files:
+    - "pages/"
+    - "styles/"
+    - "images/"
+    - "how-to-run.md"
+  files_note: "The full source, handed over."
 
 work:
-  label: "Recent work"
   title: "Work you can"
   title_accent: "visit."
   tag: "Personal site"
@@ -107,66 +213,19 @@ work:
       value: "HTML, CSS, JS. No framework"
     - label: "Hosting"
       value: "GitHub Pages"
+  # The two buttons over the picture
+  dark: "Dark"
+  light: "Light"
   cta: "Visit the site"
-  visit_label: "Visit amzixz.me"
   # Where the card links, the address shown in the little browser bar, and the picture
   url: "https://amzixz.me/"
   address: "amzixz.me"
-  image: "/assets/work-amzixz.webp"
+  image_dark: "/assets/work-dark-en.webp"
+  image_light: "/assets/work-light-en.webp"
+  image_phone: "/assets/work-phone-en.webp"
   image_alt: "The amzixz.me home page in dark mode: a portrait lit by a purple ring, the headline “Curious about everything. Building most of it.” and the name AmziXz across the foot."
 
-process:
-  label: "Process"
-  title: "How a project"
-  title_accent: "runs."
-  lede: "No sales call and no paperwork. A message is enough to start."
-  # Shown as 01, 02, 03 in this order
-  steps:
-    - title: "Conversation"
-      text: "Message us on WhatsApp, Discord or by email with what you are building, roughly when you need it, and any examples you like."
-    - title: "A fixed quote"
-      text: "We come back with the scope, a fixed price and a timeline. If it is not a fit, we say so."
-    - title: "Build & handover"
-      text: "You see progress as it happens. At the end you get the finished work, the source, and everything needed to run it."
-
-engagements:
-  label: "Engagements"
-  title: "Start from a shape,"
-  title_accent: "not a price list."
-  lede: "Pick the closest fit and we will price it properly. Every quote is fixed before work begins."
-  cta: "Enquire"
-  note: "A number without a scope is a guess. Yours is fixed before we start."
-  # flag: the gold tag above a card. Leave it "" for none. The card with a
-  # flag is the highlighted one.
-  tiers:
-    - name: "Landing Page"
-      price: "Price on request"
-      price_note: "Usually the fastest to ship"
-      flag: ""
-      points:
-        - "One page, built to convert"
-        - "Responsive, light and dark"
-        - "Deployed on your domain"
-    - name: "Full Website"
-      price: "Price on request"
-      price_note: "Most projects land here"
-      flag: "Most requested"
-      points:
-        - "Multiple pages and sections"
-        - "Search-engine ready, fast by default"
-        - "Multi-language if you need it"
-        - "Source and handover included"
-    - name: "Application"
-      price: "Price on request"
-      price_note: "Scoped together before we start"
-      flag: ""
-      points:
-        - "Web or desktop application"
-        - "Built around your actual workflow"
-        - "Ongoing support available"
-
 faq:
-  label: "Questions"
   title: "Worth answering"
   title_accent: "up front."
   items:
@@ -180,7 +239,6 @@ faq:
       answer: "Often nothing beyond your domain. Static sites can be hosted free on GitHub Pages, as this site and amzixz.me both are. If your project needs a server or paid services, we tell you what they cost before you commit."
 
 contact:
-  label: "Enquiries"
   title: "Tell us what you are"
   title_accent: "building."
   lede: "Answer three questions and send it however suits you. A rough idea is enough to quote from."
@@ -212,6 +270,12 @@ contact:
   message_kind: "Project"
   message_when: "Timeline"
   message_name: "Name"
+  # What was picked on the first screen, carried into the message
+  sketch_label: "From your sketch"
+  sketch_remove: "Leave it out"
+  message_for: "For"
+  message_brand: "Called"
+  message_feel: "Feeling"
   message_signature: "(sent from studios.amzixz.me)"
   email_subject: "Project enquiry"
   # The title of the live preview of that message, beside the form
@@ -236,7 +300,6 @@ footer:
 # The page shown for an address that does not exist
 not_found:
   title: "AmziXz Studios · Page not found"
-  label: "Error 404"
   heading: "This page"
   heading_accent: "isn't here."
   text: "The link may be old, or the address slightly off. Everything on this site lives on one page, so start there."

@@ -1,0 +1,22 @@
+{%- comment -%}
+  The sample site inside the window and the phone on the first screen.
+  b: the business it starts on. menu: whether there is room for a menu.
+  assets/sketch.js rewrites every [data-sample]; .b marks the blocks that
+  are drawn one after another.
+{%- endcomment -%}
+<div class="sample">
+  <div class="s-nav b" style="--i: 0">
+    <span class="s-brand" data-sample="brand">{{ include.b.brand | escape }}</span>
+{%- if include.menu %}
+    <span class="s-menu">{% for m in include.b.menu %}<span data-sample="menu">{{ m | escape }}</span>{% endfor %}</span>
+{%- else %}
+    <span class="s-burger"><i></i><i></i></span>
+{%- endif %}
+  </div>
+  <div class="s-copy">
+    <p class="s-headline b" style="--i: 1" data-sample="headline">{{ include.b.headline | escape }}</p>
+    <p class="s-line b" style="--i: 2" data-sample="line">{{ include.b.line | escape }}</p>
+    <p class="s-btn b" style="--i: 3" data-sample="button">{{ include.b.button | escape }}</p>
+  </div>
+  <div class="s-facts b" style="--i: 4">{% for f in include.b.facts %}<span data-sample="facts">{{ f | escape }}</span>{% endfor %}</div>
+</div>

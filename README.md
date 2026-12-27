@@ -36,8 +36,10 @@ Rules that keep it working:
 - Keep the indentation (the spaces at the start of the line) exactly as it is.
 - Both files have the same keys. Add or remove a line in one, do the same in
   the other.
-- `_accent` texts are the gold end of a heading. In the hero it is the
-  second line of the headline.
+- `_accent` texts are the second half of a heading: it starts a new line
+  where there is room.
+- In the `sketch` section, never change a `code:` line (`garage`, `calm` and so
+  on). The colours and pictures are found by it. The texts beside it are free.
 
 **If you break it**, the site does not break. The build refuses the change,
 the previous version stays live, and GitHub emails you that the Pages build
@@ -55,6 +57,7 @@ only a few lines of front matter; Jekyll builds each one from:
 
 ```
 _layouts/home.html      the page itself, with no wording in it
+_includes/sample.html   the sample site, used by the window and the phone
 _data/lang/<code>.yml   the wording for that language
 _data/languages.yml     the language list: menu order, paths, locale
 _data/contact.yml       contact details, shared by every language
@@ -88,7 +91,8 @@ Port 8001, so it runs beside the main site on 8000. Do not open the HTML
 files directly: they are templates, and under `file://` nothing loads.
 
 `npm run check` compares every translation against English: missing or extra
-keys, lists of different lengths (a missing FAQ answer), empty texts, and a
+keys, lists of different lengths (a missing FAQ answer), empty texts, a key
+named `on`, `off`, `yes` or `no` (GitHub's build reads those as true/false), and a
 preselected brief answer that points past its list. It says what is wrong in
 plain words.
 
@@ -101,14 +105,21 @@ apart in structure.
   `_data/languages.yml`. It opens and closes from the keyboard and works with
   JavaScript off. `assets/menu.js` adds Escape (focus returns to the button)
   and click-outside.
-- **Returning visitors:** each page declares every language as an `hreflang`
-  alternate plus `x-default`. `assets/lang.js` reads those to send a visitor
-  to the language they last picked. It never builds a URL itself.
+- **Which language somebody gets** (`assets/lang.js`): the one they picked
+  before; else, on `/` only, the language of their phone or computer (Latvian
+  device: Latvian, everything else: English); else the page they opened. A
+  link to `/lv/` is left alone. The script reads the `hreflang` tags and never
+  builds a URL itself.
+- **Two addresses on purpose.** The main site keeps both languages at one
+  address; this one does not, so that Google can show the Latvian page to
+  people searching in Latvian. It is a business page, and that is worth more
+  here than a shorter address.
 - **Voice:** the Latvian page addresses the reader as "Jūs" (polite plural).
   The main site's Latvian pages use the informal "tu"; a services site
   talking to clients should not.
-- **Links:** Latvian pages link to the Latvian main site
-  (`amzixz.me/lv/...`), set in `lv.yml`.
+- **Links to the main site** are set in each language file. That site has one
+  address for both languages; the Latvian page links to its old `/lv/...`
+  addresses on purpose, because they open it in Latvian.
 - **404:** Pages serves one `404.html` for the whole site. It speaks the first
   language, with a line and a link for each of the others.
 
@@ -151,6 +162,7 @@ lv/index.html         Latvian page: front matter only (lang: lv)
 404.html              Not-found page, templated
 sitemap.xml           Templated from the language list
 _layouts/home.html    The page template
+_includes/sample.html The sample site drawn in the window and on the phone
 _data/                Wording, languages, contact details (see above)
 _config.yml           Jekyll: strict mode, origin, asset_version, excludes
 CNAME                 studios.amzixz.me — deleting it drops the subdomain
@@ -160,41 +172,59 @@ check.js              Translation checker (npm run check)
 package.json          Local tooling only: never served
 design-system/        Design decisions and where they came from (not served)
 assets/
-  style.css           Tokens (light and dark), @font-face, components
-  stage.js            Chapters sliding over each other, the turning monogram,
-                      rulers, headline fitting, header theme (see Design)
+  style.css           Tokens, the twelve "rooms", @font-face, components
+  sketch.js           The first screen: draws the site the visitor describes
+  stage.js            Everything else that moves: header theme, pointer tilt,
+                      the papers, the light/dark switch, the motion switch
+  gold.js             The turning gold monogram (plain WebGL, no library)
   menu.js             Phone navigation menu and the language menu
-  lang.js             Remembers the language; copy of the main site's. Synchronous in <head>
-  brief.js            The project brief builder and its live preview (see Enquiries)
+  lang.js             Picks and remembers the language. Synchronous in <head>
+  brief.js            The enquiry form and its live preview (see Enquiries)
   fonts/              Mona Sans (variable: weight + width) + JetBrains Mono,
                       latin + latin-ext, with their OFL licences
-  work-amzixz.webp    Screenshot of amzixz.me for Recent work (EN)
-  work-amzixz-lv.webp The same for amzixz.me/lv/ (LV)
+  prop-*.webp         The object in front of the sketch, one per business
+  shape-*.webp        The three service pictures
+  mark3d.bin          The monogram's 3D outline, read by gold.js
+  mark-gold.webp      The same monogram as a picture, for when WebGL is missing
+  work-*.webp         Screenshots of amzixz.me: dark, light and phone, per
+                      language. Take new ones when that site changes its look.
   logo-full.jpg       Brand master. Every icon below is cut from this.
-  mark.webp           The AX monogram cut out with real transparency (31 KB):
-                      hero, header and footer
+  mark.webp           The AX monogram with real transparency: header
   logo-mark.png       512px monogram, used in structured data
   logo-mark-192.png   Favicon and apple-touch-icon
   logo-mark-32.png    Favicon
-  og-image.jpg        1200x630 social card
+  og-image.jpg        1200x630 social card: the first screen
 ```
+
+## The sketch
+
+The first screen asks what the website is for, how it should feel and what it
+is called, and draws it. No server and no AI: it is a set of ready texts,
+colours and pictures.
+
+- **Words** are the `sketch` section of the language files: one entry per
+  business, with the sample's headline, text, button and list.
+- **Colours** are in `style.css`, "The room": one block per business and
+  feeling (`html[data-for="cafe"][data-feel="bold"]`).
+- **Pictures** are `assets/prop-<code>.webp`.
+- What was picked is repeated on the process papers and offered to the enquiry
+  form as extra lines in the message. The visitor can leave it out there.
+- **Adding a business:** an entry with a new `code` in both language files, its
+  colours in all three feelings (measure them: MASTER.md, "Rooms"), and a
+  picture.
 
 ## Design
 
 The design system is in
 [`design-system/amzixz-studios/MASTER.md`](design-system/amzixz-studios/MASTER.md):
-the ui-ux-pro-max queries it came from, the tokens, and which of the tool's
-suggestions were overridden and why. Read it before changing a colour.
+the idea, the tokens with their measured contrast, and which suggestions were
+overridden and why. Read it before changing a colour.
 
-Short version (version 3, after the owner's references Noomo and the
-Citrix / Red Bull Racing site): the page is a run of full-screen chapters,
-alternating light periwinkle and near-black, and each one slides over the last
-as you scroll. The first screen is light, with one huge expanded headline
-across the width and the gold AX monogram as a solid 3D object behind it that
-turns and drifts with the mouse; rulers and an x/y readout measure the pointer
-("made to measure"). One type family, Mona Sans, with its width axis doing the
-work; JetBrains Mono only for code-like details. Pill-shaped buttons, square
-cards, hairlines, gold as the one accent.
+Short version (version 4): the headline "You ask, we deliver." is taken
+literally, and the first screen draws the visitor's own site while they
+answer three questions. Everything after it is quiet: light periwinkle and
+night indigo sections, one type family (Mona Sans), hairlines, and gold as the
+one accent.
 
 ## Cache busting
 
@@ -204,31 +234,28 @@ stylesheets and images longer still, so an edited `style.css` without a new
 number leaves returning visitors on the old copy.
 
 **After changing anything in `/assets`, add one to `asset_version`.** Every
-page follows. Currently `8`.
+page follows. Currently `10`.
 
 ## Conventions
 
 Mostly the same as the main site, for the same reasons:
 
 - **Design tokens** are CSS custom properties in `:root`. Change colours there.
-- **Two themes, set per chapter** with `data-theme="light"` or `"dark"` on the
-  section. There is no visitor toggle: the page alternates on purpose. Every
-  colour is a token defined for both themes; a component that uses the tokens
-  works on either. Every text colour was measured against its theme's `--bg`
-  and `--surface`; measure any new one (the numbers are in `style.css`).
+- **Two themes, set per section** with `data-theme="light"` or `"dark"`. There
+  is no visitor toggle: the page alternates on purpose. Every colour is a token
+  defined for both themes. Measure any new text colour against its theme's
+  `--bg` and `--surface` (the numbers are in MASTER.md).
 - **Accessibility**: skip link, `:focus-visible` ring, touch targets of at
   least 44px (48px where a reveal animation could round one down), decorative
   SVGs `aria-hidden`, one `h1`, sections labelled by their headings.
-- **Motion** uses the `--ease` / `--dur-*` variables, only animates
-  `opacity` and `transform`, and is disabled under `prefers-reduced-motion`
-  (then `stage.js` does nothing but mark the current chapter). Hover effects
-  are gated behind `@media (hover: hover) and (pointer: fine)` so they don't
-  stick on touch. The chapter stacking only runs at 60rem wide and up; phones
-  scroll normally and the monogram turns on its own.
-- **The chapters never move the layout.** `stage.js` only sets `transform`
-  and `opacity` on each chapter's `.chapter-inner`, and a chapter only starts
-  to sink once the next one covers its bottom quarter, so a menu jump always
-  finds its chapter still.
+- **Motion is on by default for everyone** (the owner's request, December 2026),
+  also where the computer asks for less. The switch at the bottom of the page
+  turns it off, and that has to keep working: read `html[data-motion]` in CSS
+  and scripts, never the media query, and test with it off too.
+- **Motion is time, never scroll position.** Scripts set an attribute; CSS
+  transitions of `opacity` and `transform` do the move. Hover effects are
+  gated behind `@media (hover: hover) and (pointer: fine)` so they don't stick
+  on touch.
 - **The phone menu breakpoint (900px) lives in two places**: `style.css` and
   `assets/menu.js`. Change both. The template also has a `<noscript>` style
   that shows the links inline when the menu button cannot work.
@@ -244,10 +271,11 @@ Mostly the same as the main site, for the same reasons:
 
 ## Shared with the main site, copied not linked
 
-`lang.js` and the core of `menu.js` and `serve.js` are copies of the main
-site's. Loading them cross-origin would add a connection to first
-paint and break this site whenever the other one moved a file. The cost is
-drift: if you fix a bug in one, fix it in the other.
+The core of `menu.js` and `serve.js` is a copy of the main site's. Loading it
+cross-origin would add a connection to first paint and break this site whenever
+the other one moved a file. The cost is drift: if you fix a bug in one, fix it
+in the other. `lang.js` is **not** shared any more: the main site keeps both
+languages at one address, this one keeps two.
 
 ## Enquiries
 
@@ -271,9 +299,9 @@ timeline, optional name and a description, sent as a ready-written message.
 
 ## Pricing
 
-There are deliberately **no numbers on the page**. Engagements show "Price on
-request" and route to the brief. A price without a scope is a guess, and the
-FAQ explains that to the visitor rather than leaving it unsaid.
+There are deliberately **no numbers on the page**. Each service leads to the
+enquiry form with its kind already chosen. A price without a scope is a guess,
+and the FAQ explains that to the visitor rather than leaving it unsaid.
 
-If fixed prices are added later, add them to all three engagements at once. One
-priced tier beside two unpriced ones reads as a mistake.
+If fixed prices are added later, add them to all three services at once. One
+priced service beside two unpriced ones reads as a mistake.

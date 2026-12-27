@@ -96,7 +96,16 @@ async function render(source) {
   const config = yaml.load(await readFile(path.join(ROOT, "_config.yml"), "utf8"));
   const site = { ...config, data: await loadData(yaml), time: new Date() };
 
-  const engine = new Liquid({ strictVariables: true, strictFilters: true, jsTruthy: false });
+  const engine = new Liquid({
+    root: [path.join(ROOT, "_includes")],
+    partials: [path.join(ROOT, "_includes")],
+    extname: "",
+    jekyllInclude: true,
+    dynamicPartials: false,
+    strictVariables: true,
+    strictFilters: true,
+    jsTruthy: false,
+  });
   engine.registerFilter("jsonify", (value) => JSON.stringify(value));
 
   const template = page.layout

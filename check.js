@@ -25,7 +25,14 @@ const problems = [];
 
 async function load(file) {
   try {
-    return yaml.load(await readFile(file, "utf8"), { filename: file });
+    const text = await readFile(file, "utf8");
+    /* The preview reads these as words, but Jekyll's Ruby reads a bare
+       on/off/yes/no as true/false, and the build on GitHub then fails. */
+    text.split("\n").forEach((line, i) => {
+      const key = line.match(/^\s*(?:-\s+)?(on|off|yes|no|true|false|null)\s*:/i);
+      if (key) problems.push(`${path.relative(ROOT, file)} line ${i + 1}: "${key[1]}" cannot be a key, GitHub reads it as true or false. Give it a longer name.`);
+    });
+    return yaml.load(text, { filename: file });
   } catch (error) {
     problems.push(`${path.relative(ROOT, file)} does not parse: ${error.message.split("\n")[0]}`);
     return null;
@@ -97,8 +104,9 @@ if (languages) {
   }
 }
 
-if (problems.length) {
-  console.error(`✗ ${problems.length} problem(s):\n  - ` + problems.join("\n  - "));
+const found = [...new Set(problems)];
+if (found.length) {
+  console.error(`✗ ${found.length} problem(s):\n  - ` + found.join("\n  - "));
   process.exit(1);
 }
 console.log("✓ Translations are complete and consistent.");
